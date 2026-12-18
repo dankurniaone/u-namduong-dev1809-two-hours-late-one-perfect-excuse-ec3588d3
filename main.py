@@ -1,23 +1,16 @@
 import os
-from pathlib import Path
 
 LINE = (
-    "Sorry boss, I answered your 9:15 'where are you?' in my sleep with 'omw'. "
-    "I fired sleep-me. Real me is 12 minutes away."
+    "Sorry boss, woke at 10:04 to 23 missed calls and my cat on my chest, "
+    "looking like HR about to fire me. Sprinting in."
 )
 
 
 def main():
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
-    out_dir = Path(configured) if configured else Path("/output")
-    try:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        target = out_dir / "entry.txt"
-        target.write_text(LINE + "\n", encoding="utf-8")
-    except OSError:
-        fallback = Path("output")
-        fallback.mkdir(parents=True, exist_ok=True)
-        (fallback / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
